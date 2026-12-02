@@ -1,15 +1,15 @@
 # OpenPackagedFood Media (`opf-media`)
 
-**[English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Español](README.es.md) | [Italiano](README.it.md)** · **[📦 商品数据主仓 (`opf-data`)](https://github.com/mickey996icu/opf-data)** · **[🧰 工具链与规范 (`open-packaged-food`)](https://github.com/mickey996icu/open-packaged-food)**
+**[English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Español](README.es.md) | [Italiano](README.it.md)** · **[📸 实拍与建模指南](https://github.com/mickey996icu/open-packaged-food/blob/main/docs/CAPTURE-AND-MODELING-GUIDE.zh-CN.md)** · **[📦 商品数据主仓 (`opf-data`)](https://github.com/mickey996icu/opf-data)** · **[🧰 工具链与规范 (`open-packaged-food`)](https://github.com/mickey996icu/open-packaged-food)**
 
-本仓库是 **OpenPackagedFood (`opf` v0.2)** 的独立证据图片媒体仓，采用 **SHA-256 内容寻址 WebP 存储**，与 [`opf-data`](https://github.com/mickey996icu/opf-data) 的 JSON 元数据仓库完全物理隔离，避免大体积二进制图膨胀 Git 历史或挤占 GitHub Pages 配额。
+本仓库是 **OpenPackagedFood (`opf` v0.3)** 的独立证据图片媒体仓，采用 **SHA-256 内容寻址 WebP 存储**，与 [`opf-data`](https://github.com/mickey996icu/opf-data) 的 JSON 元数据仓库完全物理隔离，避免大体积二进制图膨胀 Git 历史或挤占 GitHub Pages 配额。
 
 ---
 
 ## 存储结构与严格准入规范
 
 - **目录分片规则**：`media/<sha256[0:2]>/<sha256[2:4]>/<sha256>.webp`（引用 URI 为 `opf-media://sha256/<sha256>`）。
-- **仅限局部功能性文字标签裁剪图**：仅接收**营养成分表、配料表、致敏原声明、厂家与 SC 生产许可区、条形码/净含量区**等局部裁剪图；**严禁收录整盒/整瓶包装正面宣传封面图（front-of-pack cover art）**，降低版权风险并保持高 OCR 清晰度。
+- **仅限局部功能性文字标签裁剪图**：仅接收**营养成分表、配料表、致敏原声明、厂家与 SC 生产许可区、条形码/净含量区**等局部裁剪图；**严禁收录整盒/整瓶包装正面宣传封面图（front-of-pack cover art）**。环形紧凑盒盖可用纯白/中性灰纯色块遮盖中央商业插画后标 `full_back_label`；侧面缺品名/品牌或净含量时可从正面紧贴文字外缘单裁极小块纯文字条并标 `other`（详见 **[《实拍裁图与数据建模实操指南》](https://github.com/mickey996icu/open-packaged-food/blob/main/docs/CAPTURE-AND-MODELING-GUIDE.zh-CN.md)**）。
 - **格式与隐私强制要求**：
   - 仅允许 **WebP** 格式，长边像素 **`≤ 1000px`**，单文件 **`≤ 512 KB`**；
   - 必须经 `EXIF` 像素旋转烘焙并**彻底剥离所有 `EXIF` / `XMP` / `IPTC` 隐私元数据**（文件名必须严格等于文件字节的 SHA-256）；
@@ -28,7 +28,7 @@
 
 *可选一键自动化通道（`uvx` + `gh`）*：已登录 `gh` 且安装 `uvx` 的开发者亦可选用：
 ```bash
-uvx --from git+https://github.com/mickey996icu/open-packaged-food@v0.2.0 \
+uvx --from git+https://github.com/mickey996icu/open-packaged-food@v0.3.7 \
   opf pr --input draft.json --photo nutrition_table=crop_nutrition.jpg
 ```
 

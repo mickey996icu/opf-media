@@ -2,7 +2,7 @@
 
 **[English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Español](README.es.md) | [Italiano](README.it.md)** · **[📦 商品データベース (`opf-data`)](https://github.com/mickey996icu/opf-data)** · **[🧰 仕様・CLI (`open-packaged-food`)](https://github.com/mickey996icu/open-packaged-food)**
 
-本リポジトリは **OpenPackagedFood (`opf` v0.2)** 専用の **切り抜きラベル WebP 証拠画像ストア**（SHA-256 コンテンツアドレス格納）です。画像バイナリを [`opf-data`](https://github.com/mickey996icu/opf-data) の JSON データから分離することで、Git 履歴の肥大化と GitHub Pages の配信容量消費を防ぎます。
+本リポジトリは **OpenPackagedFood (`opf` v0.3)** 専用の **切り抜きラベル WebP 証拠画像ストア**（SHA-256 コンテンツアドレス格納）です。画像バイナリを [`opf-data`](https://github.com/mickey996icu/opf-data) の JSON データから分離することで、Git 履歴の肥大化と GitHub Pages の配信容量消費を防ぎます。
 
 ---
 
@@ -25,6 +25,6 @@
 
 任意のワンステップ自動化（`uvx` + `gh`）：
 ```bash
-uvx --from git+https://github.com/mickey996icu/open-packaged-food@v0.2.0 \
+uvx --from git+https://github.com/mickey996icu/open-packaged-food@v0.3.7 \
   opf pr --input draft.json --photo nutrition_table=crop_nutrition.jpg
 ```

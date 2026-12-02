@@ -2,7 +2,7 @@
 
 **[English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Español](README.es.md) | [Italiano](README.it.md)** · **[📦 Base produits (`opf-data`)](https://github.com/mickey996icu/opf-data)** · **[🧰 Outils & Spec (`open-packaged-food`)](https://github.com/mickey996icu/open-packaged-food)**
 
-Ce dépôt est le **stockage WebP adressé par contenu pour les recadrages d'étiquettes** d'**OpenPackagedFood (`opf` v0.2)**. Séparer les binaires image de [`opf-data`](https://github.com/mickey996icu/opf-data) protège l'historique Git et le quota GitHub Pages.
+Ce dépôt est le **stockage WebP adressé par contenu pour les recadrages d'étiquettes** d'**OpenPackagedFood (`opf` v0.3)**. Séparer les binaires image de [`opf-data`](https://github.com/mickey996icu/opf-data) protège l'historique Git et le quota GitHub Pages.
 
 ---
 
@@ -25,6 +25,6 @@ La Phase 1 utilise le flux développeur en Git pur (`opf submit --photo ... --me
 
 Automatisation optionnelle (`uvx` + `gh`) :
 ```bash
-uvx --from git+https://github.com/mickey996icu/open-packaged-food@v0.2.0 \
+uvx --from git+https://github.com/mickey996icu/open-packaged-food@v0.3.7 \
   opf pr --input draft.json --photo nutrition_table=crop_nutrition.jpg
 ```

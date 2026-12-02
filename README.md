@@ -1,15 +1,15 @@
 # OpenPackagedFood Media (`opf-media`)
 
-**[English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Español](README.es.md) | [Italiano](README.it.md)** · **[📦 Product Database (`opf-data`)](https://github.com/mickey996icu/opf-data)** · **[🧰 Tooling & Spec (`open-packaged-food`)](https://github.com/mickey996icu/open-packaged-food)**
+**[English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Español](README.es.md) | [Italiano](README.it.md)** · **[📸 Capture & Modeling Guide](https://github.com/mickey996icu/open-packaged-food/blob/main/docs/CAPTURE-AND-MODELING-GUIDE.md)** · **[📦 Product Database (`opf-data`)](https://github.com/mickey996icu/opf-data)** · **[🧰 Tooling & Spec (`open-packaged-food`)](https://github.com/mickey996icu/open-packaged-food)**
 
-This repository is the dedicated, content-addressed **cropped label WebP evidence store** for **OpenPackagedFood (`opf` v0.2)**. Keeping image binaries completely separate from [`opf-data`](https://github.com/mickey996icu/opf-data) protects the JSON data repository's Git history and GitHub Pages bundle quota.
+This repository is the dedicated, content-addressed **cropped label WebP evidence store** for **OpenPackagedFood (`opf` v0.3)**. Keeping image binaries completely separate from [`opf-data`](https://github.com/mickey996icu/opf-data) protects the JSON data repository's Git history and GitHub Pages bundle quota.
 
 ---
 
 ## Layout & Strict Admission Rules
 
 - **Content-Addressed Path Layout**: `media/<sha256[0:2]>/<sha256[2:4]>/<sha256>.webp` (referenced in `opf-data` as `opf-media://sha256/<sha256>`).
-- **Functional Label Regions Only**: Only accept tightly cropped factual text regions (**nutrition facts table, ingredients list, allergen statement, manufacturer/SC plant block, barcode/net content**). **Never submit full front-of-pack cover artwork**—keeping OCR legible and minimizing packaging artwork copyright surface.
+- **Functional Label Regions Only**: Only accept tightly cropped factual text regions (**nutrition facts table, ingredients list, allergen statement, manufacturer/SC plant block, barcode/net content**). **Never submit full front-of-pack cover artwork**. For circular lids with text surrounding central artwork, mask the central illustration with a solid white/gray block (`full_back_label`); for brand/name or barcode-free net weight sitting on a front photo, take a tight text-only snippet (`other`)—see the **[Label Capture & Data Modeling Guide](https://github.com/mickey996icu/open-packaged-food/blob/main/docs/CAPTURE-AND-MODELING-GUIDE.md)**.
 - **Technical & Privacy Gates (Enforced by `opf validate-media` CI)**:
   - **WebP only**, maximum image edge **`≤ 1000px`**, maximum file size **`≤ 512 KB`**;
   - Orientation baked into pixels (`exif_transpose`) with **zero `EXIF` or `XMP` metadata chunks**, and filename SHA-256 must match exact bytes;
@@ -28,7 +28,7 @@ When a contribution creates both media and data PRs:
 
 *Optional one-step automation (`uvx` + `gh`)*: developers with `uvx` and authenticated `gh` may also run:
 ```bash
-uvx --from git+https://github.com/mickey996icu/open-packaged-food@v0.2.0 \
+uvx --from git+https://github.com/mickey996icu/open-packaged-food@v0.3.7 \
   opf pr --input draft.json --photo nutrition_table=crop_nutrition.jpg
 ```
 
