@@ -28,7 +28,7 @@
 
 *可选一键自动化通道（`uvx` + `gh`）*：已登录 `gh` 且安装 `uvx` 的开发者亦可选用：
 ```bash
-uvx --from git+https://github.com/mickey996icu/open-packaged-food@v0.3.7 \
+uvx --from git+https://github.com/mickey996icu/open-packaged-food@v0.3.9 \
   opf pr --input draft.json --photo nutrition_table=crop_nutrition.jpg
 ```
 

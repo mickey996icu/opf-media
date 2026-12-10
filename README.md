@@ -28,7 +28,7 @@ When a contribution creates both media and data PRs:
 
 *Optional one-step automation (`uvx` + `gh`)*: developers with `uvx` and authenticated `gh` may also run:
 ```bash
-uvx --from git+https://github.com/mickey996icu/open-packaged-food@v0.3.7 \
+uvx --from git+https://github.com/mickey996icu/open-packaged-food@v0.3.9 \
   opf pr --input draft.json --photo nutrition_table=crop_nutrition.jpg
 ```
 
