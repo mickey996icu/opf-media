@@ -25,6 +25,6 @@ La Phase 1 utilise le flux développeur en Git pur (`opf submit --photo ... --me
 
 Automatisation optionnelle (`uvx` + `gh`) :
 ```bash
-uvx --from git+https://github.com/mickey996icu/open-packaged-food@v0.3.8 \
+uvx --from git+https://github.com/mickey996icu/open-packaged-food@v0.3.9 \
   opf pr --input draft.json --photo nutrition_table=crop_nutrition.jpg
 ```
