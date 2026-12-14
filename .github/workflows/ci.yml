@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 env:
-  OPF_TOOL_REF: "v0.3.7"
+  OPF_TOOL_REF: "v0.3.9"
 
 permissions:
   contents: read
